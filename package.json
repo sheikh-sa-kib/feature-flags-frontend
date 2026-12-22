@@ -1,0 +1,25 @@
+{
+  "name": "switchboard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Feature flag control plane \u2014 local SDK evaluation, deterministic bucketing, monotonic rollouts.",
+  "workspaces": [
+    "packages/eval-core",
+    "apps/dashboard"
+  ],
+  "scripts": {
+    "dev": "npm -w apps/dashboard run dev",
+    "build": "npm -w packages/eval-core run build && npm -w apps/dashboard run build",
+    "test": "npm -w packages/eval-core run test",
+    "typecheck": "npm -w packages/eval-core run typecheck && npm -w apps/dashboard run typecheck",
+    "lint": "npm run typecheck"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
