@@ -39,7 +39,7 @@ export default function Projects() {
         <h1>Projects</h1>
         {projects === null && !error && <><div className="skeleton" /><div className="skeleton" /></>}
         {projects?.length === 0 && <p className="sentence">No projects yet. Create one below: it comes with development, staging and production.</p>}
-        <ul className="rows">
+        <ul className="rows projects">
           {projects?.map((p) => (
             <li key={p.key}>
               <Link href={`/p/${p.key}?env=production`} className="key">{p.key}</Link>
@@ -59,7 +59,7 @@ export default function Projects() {
           {error && <p role="alert" className="error">{error}</p>}
           {created && (
             <div className="notice" role="status">
-              <p><strong>Copy these SDK keys now — they are shown only once.</strong> Server keys go in backend code; client keys only see flags marked client-visible.</p>
+              <p><strong>Copy these SDK keys now. They are shown only once.</strong> Server keys go in backend code; client keys only see flags marked client-visible.</p>
               <table>
                 <thead><tr><th>Environment</th><th>Server key</th><th>Client key</th></tr></thead>
                 <tbody>

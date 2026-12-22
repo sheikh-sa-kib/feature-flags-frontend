@@ -27,6 +27,7 @@ export default function AuditLog({ params, searchParams }: { params: Promise<{ p
       {entries === null && !error && <><div className="skeleton" /><div className="skeleton" /></>}
       {entries?.length === 0 && <p className="notice">Nothing has changed yet.</p>}
       {!!entries?.length && (
+        <div className="section">
         <table>
           <thead><tr><th>When</th><th>Who</th><th>Flag</th><th>Environment</th><th>Action</th><th>Reason</th><th>Diff</th></tr></thead>
           <tbody>
@@ -34,7 +35,7 @@ export default function AuditLog({ params, searchParams }: { params: Promise<{ p
               <tr key={e.id}>
                 <td className="num">{new Date(e.created_at).toLocaleString()}</td>
                 <td>{e.actor_label}</td>
-                <td>{e.flag ? <Link className="key" href={`/p/${project}/flags/${e.flag}?env=${e.environment ?? env}`}>{e.flag}</Link> : '—'}</td>
+                <td>{e.flag ? <Link className="key" href={`/p/${project}/flags/${e.flag}?env=${e.environment ?? env}`}>{e.flag}</Link> : 'all'}</td>
                 <td>{e.environment ?? 'all'}</td>
                 <td className="mono">{e.action}</td>
                 <td>{e.reason}</td>
@@ -53,6 +54,7 @@ export default function AuditLog({ params, searchParams }: { params: Promise<{ p
             ))}
           </tbody>
         </table>
+        </div>
       )}
     </Shell>
   );

@@ -19,7 +19,9 @@ export default function SignIn() {
         body: { email: f.get('email'), password: f.get('password'), ...(mode === 'up' ? { name: f.get('name') } : {}) },
       });
       const next = new URLSearchParams(window.location.search).get('next');
-      window.location.href = next?.startsWith('/') ? next : '/';
+      // Same-site paths only: "//other.site" also starts with a slash
+      const to = new URL(next ?? '/', window.location.origin);
+      window.location.href = to.origin === window.location.origin ? to.href : '/';
     } catch (err) {
       setError((err as Error).message);
       setBusy(false);
@@ -27,9 +29,18 @@ export default function SignIn() {
   }
 
   return (
-    <main style={{ maxWidth: 420 }}>
-      <h1>Switchboard</h1>
-      <p className="sentence">Feature flags evaluated inside your app, changed from here.</p>
+    <div className="signin">
+      <div className="board">
+        <span className="brand">Switchboard</span>
+        <p>Turn features on for some users, everyone or nobody, without deploying again.</p>
+        <ul aria-hidden="true">
+          <li><span className="key">new-checkout</span><span className="state on">On for 25%</span></li>
+          <li><span className="key">beta-dashboard</span><span className="state on">On for 2 orgs</span></li>
+          <li><span className="key">holiday-banner</span><span className="state">Off</span></li>
+        </ul>
+      </div>
+    <main>
+      <h1>{mode === 'in' ? 'Sign in' : 'Create your account'}</h1>
       <form onSubmit={submit} style={{ display: 'grid', gap: 14, marginTop: 24 }}>
         {mode === 'up' && (
           <label>
@@ -50,10 +61,11 @@ export default function SignIn() {
       </form>
       <p className="meta" style={{ marginTop: 16 }}>
         {mode === 'in' ? 'No account? ' : 'Have an account? '}
-        <button type="button" onClick={() => setMode(mode === 'in' ? 'up' : 'in')} style={{ border: 'none', padding: 0, minHeight: 0, textDecoration: 'underline' }}>
+        <button type="button" className="link" onClick={() => setMode(mode === 'in' ? 'up' : 'in')}>
           {mode === 'in' ? 'Create one' : 'Sign in'}
         </button>
       </p>
     </main>
+    </div>
   );
 }

@@ -14,7 +14,8 @@ export default function Sdks({ params, searchParams }: { params: Promise<{ proje
   const [role, setRole] = useState<string>('viewer');
   const [error, setError] = useState<string | null>(null);
   const [fresh, setFresh] = useState<{ env: string; kind: string; key: string } | null>(null);
-  const origin = typeof window === 'undefined' ? 'https://YOUR_SWITCHBOARD_HOST' : window.location.origin;
+  // SDKs should call the API directly: a proxy in front would cut long-lived streams
+  const origin = process.env.NEXT_PUBLIC_SDK_URL ?? (typeof window === 'undefined' ? 'https://YOUR_SWITCHBOARD_HOST' : window.location.origin);
 
   const load = useCallback(() => {
     api<{ project: { role: string }; environments: Env[] }>(`/projects/${project}`)
@@ -44,7 +45,7 @@ export default function Sdks({ params, searchParams }: { params: Promise<{ proje
       <h1>SDKs</h1>
       <p className="sentence">Your app downloads the whole config once, evaluates every flag locally (no network call per check), and keeps a stream open so changes arrive in seconds. If Switchboard is down, it keeps using the last config it saved.</p>
       {error && <p role="alert" className="error">{error}</p>}
-      {fresh && <p className="notice" role="status">New {fresh.kind} key for {fresh.env} — copy it now, it is shown once: <code>{fresh.key}</code></p>}
+      {fresh && <p className="notice" role="status">New {fresh.kind} key for {fresh.env}. Copy it now, it is shown once: <code>{fresh.key}</code></p>}
 
       <section className="section">
         <h2>Keys</h2>

@@ -16,7 +16,13 @@ export async function api<T = unknown>(path: string, init: { method?: string; bo
     window.location.href = `/sign-in?next=${encodeURIComponent(window.location.pathname + window.location.search)}`;
   }
   const text = await res.text();
-  const body = text ? JSON.parse(text) : null;
+  let body = null;
+  try {
+    body = text ? JSON.parse(text) : null;
+  } catch {
+    // A proxy error page, not the API: the free server is usually still waking up
+    throw new ApiError(res.status, 'The server is waking up. Try again in a minute.');
+  }
   if (!res.ok) throw new ApiError(res.status, body?.error?.message ?? `Request failed (${res.status})`, body?.error?.code, body?.error?.details);
   return body as T;
 }

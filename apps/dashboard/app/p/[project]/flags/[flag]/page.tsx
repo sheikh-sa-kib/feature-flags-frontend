@@ -151,7 +151,7 @@ export default function FlagDetail({ params, searchParams }: { params: Promise<{
 
       <section className="section" aria-labelledby="s1">
         <h2 id="s1">1. Serving in {env}</h2>
-        <p><span className={`state ${cur.config.on ? 'on' : 'off'}`}>{cur.config.on ? 'On' : 'Off'}</span> — <span className="sentence">{cur.summary}</span></p>
+        <p><span className={`state ${cur.config.on ? 'on' : 'off'}`}>{cur.config.on ? 'On' : 'Off'}</span> <span className="sentence" style={{ marginLeft: 8 }}>{cur.summary}</span></p>
         {editable && (
           <div className="form">
             <label style={{ flex: '1 1 260px' }}><span className="label">Reason (kept in the audit log)</span><input value={reason} onChange={(e) => setReason(e.target.value)} maxLength={300} placeholder={isProd ? 'Why are you changing production?' : 'optional'} /></label>
@@ -169,7 +169,7 @@ export default function FlagDetail({ params, searchParams }: { params: Promise<{
         {guardOpen && (
           <div className="notice" role="group" aria-labelledby="guard">
             <p id="guard">This turns <span className="key">{data.flag.key}</span> off for <strong>every user in production</strong>, within seconds. Type the flag key to confirm.</p>
-            <input className="mono" value={confirmKey} onChange={(e) => setConfirmKey(e.target.value)} aria-label="Type the flag key to confirm" autoFocus />{' '}
+            <input className="mono" value={confirmKey} autoComplete="off" onChange={(e) => setConfirmKey(e.target.value)} aria-label="Type the flag key to confirm" autoFocus />{' '}
             <button onClick={() => { setGuardOpen(false); setConfirmKey(''); }}>Cancel</button>
           </div>
         )}
@@ -232,7 +232,7 @@ export default function FlagDetail({ params, searchParams }: { params: Promise<{
                   <td className="num">{new Date(s.run_at).toLocaleString()}</td>
                   <td>{s.environment}</td>
                   <td>{s.change.rolloutPercent !== undefined ? `rollout ${s.change.rolloutPercent}%` : s.change.on ? 'turn on' : 'turn off'}</td>
-                  <td>{s.status}{s.error && <span className="error"> — {s.error}</span>}</td>
+                  <td>{s.status}{s.error && <span className="error">: {s.error}</span>}</td>
                   <td>{s.status === 'pending' && editable && <button onClick={() => run('Schedule cancelled.', () => api(`/projects/${project}/schedules/${s.id}`, { method: 'DELETE' }))}>Cancel</button>}</td>
                 </tr>
               ))}
